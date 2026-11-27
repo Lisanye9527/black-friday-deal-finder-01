@@ -121,6 +121,7 @@ ${art(d, true)}
 <dt>Category</dt><dd>${escape(d.category)}</dd>
 <dt>Sale price</dt><dd>${usd(d.price)}</dd>
 <dt>Usual price</dt><dd>${usd(d.usualPrice)}</dd>
+<dt>Discount</dt><dd>${percentOff(d)}% off — you save ${usd(saved(d))}</dd>
 <dt>Price checked</dt><dd>${escape(d.checkedAt)}</dd>
 <dt>Checked against</dt><dd>${escape(d.source)}</dd>
 </dl>
