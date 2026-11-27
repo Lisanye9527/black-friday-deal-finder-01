@@ -22,10 +22,19 @@ const ICONS = {
   "Personal Care": '<path d="M12 3c2 3.5 5 5.6 5 9a5 5 0 0 1-10 0c0-3.4 3-5.5 5-9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
 };
 
+const TINTS = {
+  "Audio & Video": "#ff7a1a",
+  Computers: "#4da3ff",
+  Gaming: "#b78cff",
+  "Home & Kitchen": "#2fbf71",
+  "Personal Care": "#ff6d9d",
+};
+
 export function art(d, big) {
   const icon = ICONS[d.category] || ICONS["Home & Kitchen"];
+  const tint = TINTS[d.category] || "#ff7a1a";
   const letter = escape(d.title.replace(/^(The|A) /, "").charAt(0));
-  return `<div class="art${big ? " art-big" : ""}" aria-hidden="true">
+  return `<div class="art${big ? " art-big" : ""}" style="--tint:${tint}" aria-hidden="true">
 <svg viewBox="0 0 24 24" class="art-icon">${icon}</svg>
 <span class="art-letter">${letter}</span>
 <span class="art-cat">${escape(d.category)}</span>
